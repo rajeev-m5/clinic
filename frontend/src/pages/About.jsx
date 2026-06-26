@@ -44,10 +44,10 @@ export default function About() {
           >
             <div className="relative rounded-3xl overflow-hidden shadow-xl bg-brand-surface aspect-[4/5] border border-brand-line">
               <img
-                src="https://images.pexels.com/photos/19438563/pexels-photo-19438563.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=720"
+                src="https://customer-assets.emergentagent.com/job_mana-clinics-health/artifacts/t2y1o8tv_image.png"
                 alt="Dr. Abhinay Chepuri"
                 data-testid="about-doctor-image"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-brand-primary/85 to-transparent p-6 text-white">
                 <p className="font-heading text-xl font-semibold">{CLINIC.doctor}</p>

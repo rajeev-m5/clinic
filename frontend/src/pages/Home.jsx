@@ -91,10 +91,10 @@ export default function Home() {
           >
             <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white">
               <img
-                src="https://images.pexels.com/photos/19438563/pexels-photo-19438563.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=720"
-                alt="Doctor consultation at Mana Clinics"
+                src="https://customer-assets.emergentagent.com/job_mana-clinics-health/artifacts/t2y1o8tv_image.png"
+                alt="Dr. Abhinay Chepuri – Consultant Physician & Diabetologist"
                 data-testid="hero-doctor-image"
-                className="w-full h-[460px] sm:h-[520px] object-cover"
+                className="w-full h-[460px] sm:h-[520px] object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/40 via-transparent to-transparent" />
             </div>
