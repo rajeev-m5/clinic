@@ -1,0 +1,140 @@
+{
+  "theme": "Light",
+  "archetype": "1_organic_earthy_medical",
+  "brand_colors": {
+    "primary": "#0077B6",
+    "secondary": "#90E0EF",
+    "accent_cta": "#52B788",
+    "background_primary": "#FFFFFF",
+    "background_secondary": "#F8F9FA",
+    "text_primary": "#1E293B",
+    "text_secondary": "#475569",
+    "border_color": "#E2E8F0"
+  },
+  "typography": {
+    "heading_font": "Poppins, sans-serif",
+    "body_font": "Inter, sans-serif",
+    "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0077B6] font-heading",
+    "h2": "text-3xl sm:text-4xl font-semibold tracking-tight text-[#0077B6] font-heading",
+    "h3": "text-xl sm:text-2xl font-medium text-gray-900 font-heading",
+    "body": "text-base text-[#475569] leading-relaxed font-sans",
+    "button": "text-base font-semibold tracking-wide"
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-20 md:py-24",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-3 gap-8",
+    "border_radius": "rounded-2xl"
+  },
+  "ui_components": {
+    "button_primary": "bg-[#52B788] text-white hover:bg-[#40916C] transition-colors shadow-md hover:shadow-lg rounded-full px-8 py-3",
+    "button_secondary": "bg-[#0077B6] text-white hover:bg-[#023E8A] transition-colors rounded-full px-8 py-3",
+    "card": "bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow border border-[#E2E8F0]",
+    "trust_badge": "bg-white rounded-2xl p-6 shadow-sm border-t-4 border-[#0077B6] flex flex-col items-center text-center",
+    "glass_header": "bg-white/90 backdrop-blur-md border-b border-[#E2E8F0] sticky top-0 z-50",
+    "input": "w-full bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#90E0EF] focus:border-[#0077B6] transition-all outline-none"
+  },
+  "pages_and_sections": [
+    {
+      "name": "Home",
+      "sections": [
+        {
+          "type": "Hero",
+          "description": "Split layout or image overlay hero. Tagline 'Trusted Care, Healthier Lives'. Book Appointment CTA pointing to form section.",
+          "image": "https://images.pexels.com/photos/7088834/pexels-photo-7088834.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        },
+        {
+          "type": "TrustBadges",
+          "description": "Row of 4 badges overlapping hero or just below: 12+ Years Experience, 1000+ Patients, DNB Certified, Affordable.",
+          "layout": "grid-cols-2 md:grid-cols-4 gap-4"
+        },
+        {
+          "type": "AboutPreview",
+          "description": "Short intro of Dr. Abhinay Chepuri with photo, link to full About page.",
+          "image": "https://images.pexels.com/photos/19438563/pexels-photo-19438563.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        },
+        {
+          "type": "ServicesOverview",
+          "description": "Grid of top 4-6 services as icon cards, link to Services page."
+        },
+        {
+          "type": "WhyChooseUs",
+          "description": "4 points layout with icons. Background #F8F9FA."
+        },
+        {
+          "type": "Testimonials",
+          "description": "3 Testimonial cards in a row or carousel."
+        }
+      ]
+    },
+    {
+      "name": "About",
+      "sections": [
+        {
+          "type": "DoctorBio",
+          "description": "Detailed bio, education (MBBS, DNB), registration, experience. Use the doctor portrait image."
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "sections": [
+        {
+          "type": "ServicesList",
+          "description": "Grid of all 10 services (Diabetes Management & Diabetology, General Medicine & Internal Medicine, Viral Fever, Jaundice, Gout, IBS, Piles, Hand Pain, Insulin-Free Treatment, Preventive Health Checkups) with relevant lucide-react icons and short descriptions."
+        }
+      ]
+    },
+    {
+      "name": "BookAppointment",
+      "sections": [
+        {
+          "type": "BookingForm",
+          "description": "Form with Name, Phone, Email, Date/Time, Reason. Submits via WhatsApp redirect to +91 97005 72944. Clinic timings listed on the side."
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "sections": [
+        {
+          "type": "ContactInfo",
+          "description": "Address details for Mana Clinics (LB Nagar) and Seasons Hospital (Nallakunta). Phone, Email, WhatsApp."
+        },
+        {
+          "type": "Map",
+          "description": "Embedded Google Map for coordinates 17.3598714, 78.5612518."
+        }
+      ]
+    }
+  ],
+  "motion_and_interactions": {
+    "scroll_animations": "Use framer-motion for smooth fade-in-up (initial opacity 0, y 20) on scroll using whileInView. Wrap sections in motion.div.",
+    "hover_effects": "Cards subtly lift (-translate-y-1) and gain shadow. Buttons slightly scale (scale-105).",
+    "page_transitions": "Smooth transitions between routes if using React Router."
+  },
+  "global_elements": {
+    "whatsapp_float": "Fixed bottom-right WhatsApp button in #52B788. Scale animation on hover.",
+    "back_to_top": "Fixed bottom-left or above WhatsApp button, appears on scroll.",
+    "footer": "Dark footer (e.g., #0077B6 background) with white text. Quick links, address, and copyright '© 2025 Dr. Abhinay Chepuri. All Rights Reserved.'",
+    "favicon": "Medical cross or stethoscope icon."
+  },
+  "images": {
+    "hero_background": "https://images.pexels.com/photos/8459996/pexels-photo-8459996.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "doctor_portrait": "https://images.pexels.com/photos/19438563/pexels-photo-19438563.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "consultation_scene": "https://images.pexels.com/photos/7088834/pexels-photo-7088834.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "clinic_waiting": "https://images.pexels.com/photos/8459996/pexels-photo-8459996.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "instructions_to_main_agent": [
+    "Install tailwindcss, lucide-react, framer-motion, react-hook-form, react-scroll, react-router-dom.",
+    "Configure Google Fonts in index.css: @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap');",
+    "In tailwind.config.js, extend fontFamily with: sans: ['Inter', 'sans-serif'], heading: ['Poppins', 'sans-serif'].",
+    "Ensure the Book Appointment form constructs a WhatsApp URL (https://wa.me/919700572944?text=...) with the input values, and opens it in a new tab.",
+    "Build the website ensuring sticky nav highlights active sections.",
+    "Use data-testid on all interactive elements (buttons, links, form inputs). Example: data-testid='book-appointment-btn'.",
+    "Make the UI fully responsive, taking care of grid layouts on mobile (stacking).",
+    "Use Shadcn UI where applicable but customize heavily to match the organic, earthy medical theme colors.",
+    "Never use generic placeholders for images. Use the URLs provided in this JSON.",
+    "Ensure accessible contrast ratios, especially white text on the #90E0EF secondary color (may need dark text instead)."
+  ]
+}
