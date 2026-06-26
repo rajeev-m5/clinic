@@ -1,0 +1,42 @@
+{
+  "summary": "Comprehensive frontend-only Playwright testing of Mana Clinics static React site against the public preview URL. 102 of 103 assertions passed. All routes (/ /about /services /book /contact), all required data-testid elements (nav, hero, trust badges, service cards, why-choose, testimonials, CTAs, footer, mobile menu, form, contact info, map iframe) are present and correctly wired. Form validation, success message and WhatsApp link construction (https://wa.me/919700572944 with encoded message) verified by intercepting window.open. No console errors. The only failure is environment-related: the Emergent preview badge (id=emergent-badge, bottom-right overlay) intercepts pointer events on the back-to-top button, so a real mouse click does not reach it; the button itself renders correctly after scrollY>480 and the scroll handler is correct. This will not occur in a production deployment but the BackToTop position (right-24) sits exactly over the Emergent badge in the preview env.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "BackToTop",
+        "issue": "Back-to-top button (fixed bottom-6 right-24) is overlapped by the Emergent preview badge in the preview environment, so real user clicks are intercepted by the badge (force=True click registers but does not trigger handler reliably). Consider moving the button higher (e.g., bottom-24) or to right-6 with WhatsApp shifted, so it remains clickable above any persistent overlay/badge.",
+        "selector": "[data-testid='back-to-top-btn']",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "(Optional, LOW) Reposition BackToTop button so it is not covered by the bottom-right Emergent preview badge in the preview environment (e.g., move to bottom-24 right-6 or stack vertically above the WhatsApp float). No other action items — all requested functionality verified."
+  ],
+  "critical_code_review_comments": [
+    "Code is clean, well-modularized into components/pages/lib. clinicData.js centralizes constants, buildWhatsAppLink correctly encodes message.",
+    "BookAppointment form validation runs client-side, errors render with proper data-testid; success message renders before window.open — good UX.",
+    "All interactive elements have data-testid attributes as expected by the request.",
+    "WhatsAppFloat uses target=_blank with rel='noopener noreferrer' — secure.",
+    "Layout scrolls to top on route change — good.",
+    "No backend calls are made by the new pages — matches static-only requirement.",
+    "Minor: BackToTop fixed positioning collides with Emergent badge in preview env (see ui_bugs)."
+  ],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "skipped",
+    "frontend": "99% (102/103)"
+  },
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Static frontend-only React app. All routes, data-testids and WhatsApp link building verified. Form submit was tested by overriding window.open to capture the URL — never let Playwright actually navigate to wa.me. Use REACT_APP_BACKEND_URL as site URL. Only known issue is Emergent preview badge intercepting back-to-top clicks in the preview env (UI positioning).",
+  "rca of the issue": "Failure: back_to_top_scrolls. Root cause: The Emergent preview badge <a id='emergent-badge'> renders fixed at the bottom-right of the viewport in the preview environment and overlaps the BackToTop button (which is positioned at fixed bottom-6 right-24, 96px from right). Playwright reports 'emergent-badge intercepts pointer events'. With force=True the click is dispatched at the coordinates but the topmost element receives the click (the badge), so the scrollTo handler does not fire. Reproduction: open preview URL, scroll down >480px, attempt a real (non-forced) click on [data-testid='back-to-top-btn']. Mitigation options: (1) Move BackToTop higher (e.g., bottom-24 right-6) so it sits above the Emergent badge; (2) increase z-index above the badge; (3) accept as preview-only artifact since the badge does not exist in production deployments."
+}
